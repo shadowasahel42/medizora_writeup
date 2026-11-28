@@ -144,7 +144,7 @@ nmap -sV --top-ports 50 medirozahospital.com
 
 **What to record:** scan date, target, exact command, open ports, service/version strings, and any filtered ports. Avoid assuming a service is exploitable solely because its port is open.
 
-**Evidence:** `02-initial-reconnaissance.jpg`, `03-port-enumeration.jpg`.
+**Evidence:** `02-initial-reconnaissance.png`, `03-port-enumeration.png`.
 
 ### 4.2 Web technology and content discovery
 
@@ -182,7 +182,7 @@ gobuster dir -u https://medirozahospital.com \
 
 Use a wordlist appropriate to the lab and keep request rates conservative. The command above is a reproducible example; retain the exact wordlist and options from your terminal history if they differ from this example.
 
-**Evidence:** `04-web-fingerprinting-and-content-discovery.jpg`.
+**Evidence:** `04-web-fingerprinting-and-content-discovery.png`.
 
 ### 4.3 Exposed database backup
 
@@ -200,7 +200,7 @@ The SQL file was accessible without application authentication. Its header ident
 
 **Safe evidence handling:** do not commit the raw `.sql` file to GitHub. Do not publish names, phone numbers, email addresses, national IDs, or a row-by-row employee salary listing. In a real engagement, store evidence in the approved encrypted evidence repository and disclose it only to authorised stakeholders.
 
-**Evidence:** `05-exposed-backup-directory.jpg`. The screenshot demonstrates the exposed directory and backup filename; the raw dump is intentionally not included.
+**Evidence:** `05-exposed-backup-directory.png`. The screenshot demonstrates the exposed directory and backup filename; the raw dump is intentionally not included.
 
 ### 4.4 Login testing and SQL error disclosure
 
@@ -240,7 +240,7 @@ curl -i -b cookies.txt \
 
 **Important:** the exact field names and URL must match the observed form. The example reproduces the lab flow; do not use it against any system without authorisation. Never publish `cookies.txt`, PHP session identifiers, or other session tokens.
 
-**Evidence:** `06-staff-login-test.jpg`, `07-patient-portal-sql-error.jpg`, `08-http-session-and-response.jpg`.
+**Evidence:** `06-staff-login-test.png`, `07-patient-portal-sql-error.png`, `08-http-session-and-response.png`.
 
 ### 4.5 Patient portal access and report retrieval
 
@@ -256,7 +256,7 @@ patient_report_3.pdf
 
 **Evidence handling:** the portal screenshot supplied with the lab includes patient-identifying details. The public copy of that screenshot has been redacted. The original reports must not be committed to this repository or hosted on GitHub Pages.
 
-**Evidence:** `09-authenticated-portal-redacted.jpg`.
+**Evidence:** `09-authenticated-portal-redacted.png`.
 
 ### 4.6 PDF encryption analysis and hash extraction
 
@@ -299,7 +299,7 @@ This displayed PDF object structure and encrypted metadata strings. The hexadeci
 
 **Hash extraction:** the NetworkWalks Hash Calculator was used to extract a PDF hash in a Hashcat-compatible format. The hash itself is intentionally omitted from this public write-up.
 
-**Evidence:** `10-networkwalks-pdf-hash-tool.jpg`, `11-pdf-hash-extraction-redacted.jpg`.
+**Evidence:** `10-networkwalks-pdf-hash-tool.png`, `11-pdf-hash-extraction-redacted.png`.
 
 ### 4.7 Password recovery — Reports 1 and 2
 
@@ -314,7 +314,7 @@ Recovered challenge answers:
 
 The screenshots show successful recovery for each report. These are weak, commonly used passwords and illustrate why encrypting a document is not sufficient if the password is easily guessed.
 
-**Evidence:** `12-report-one-password-recovery.jpg`, `13-report-two-password-recovery.jpg`.
+**Evidence:** `12-report-one-password-recovery.png`, `13-report-two-password-recovery.png`.
 
 ### 4.8 Password recovery — Report 3
 
@@ -388,7 +388,7 @@ john --show --format=PDF report3-john.hash
 
 John completed this attempt in approximately two seconds on the recorded Kali environment. This is a useful reminder that different cracking implementations can behave differently; a failed attempt with one tool does not establish that another tool will fail.
 
-**Evidence:** `14-john-the-ripper-success-redacted.jpg`.
+**Evidence:** `14-john-the-ripper-success-redacted.png`.
 
 ### 4.9 Verification and decryption
 
@@ -533,24 +533,24 @@ Severity should reflect likelihood, impact, data sensitivity, exploitability, an
 
 ## 9. Evidence index
 
-Screenshots are stored in [`assets/screenshots/`](assets/screenshots/).
+Place the PNG screenshots in the **repository root**, alongside `README.md` and `index.html`. No `screenshots/` or `assets/` folder is required.
 
 | Evidence file | What it demonstrates |
 |---|---|
-| `01-project-overview.jpg` | Week 4 project and target context |
-| `02-initial-reconnaissance.jpg` | Initial reconnaissance activity |
-| `03-port-enumeration.jpg` | Nmap service enumeration |
-| `04-web-fingerprinting-and-content-discovery.jpg` | Web fingerprinting and content discovery |
-| `05-exposed-backup-directory.jpg` | Public `/old/` directory and SQL backup filename |
-| `06-staff-login-test.jpg` | Login form testing |
-| `07-patient-portal-sql-error.jpg` | Verbose SQL error disclosure |
-| `08-http-session-and-response.jpg` | HTTP request/response and session workflow |
-| `09-authenticated-portal-redacted.jpg` | Authenticated portal access; patient details redacted |
-| `10-networkwalks-pdf-hash-tool.jpg` | NetworkWalks PDF hash extraction tool |
-| `11-pdf-hash-extraction-redacted.jpg` | Hash extraction result; hash redacted |
-| `12-report-one-password-recovery.jpg` | Report 1 password recovery |
-| `13-report-two-password-recovery.jpg` | Report 2 password recovery |
-| `14-john-the-ripper-success-redacted.jpg` | John the Ripper recovery result; hash material redacted |
+| `01-project-overview.png` | Week 4 project and target context |
+| `02-initial-reconnaissance.png` | Initial reconnaissance activity |
+| `03-port-enumeration.png` | Nmap service enumeration |
+| `04-web-fingerprinting-and-content-discovery.png` | Web fingerprinting and content discovery |
+| `05-exposed-backup-directory.png` | Public `/old/` directory and SQL backup filename |
+| `06-staff-login-test.png` | Login form testing |
+| `07-patient-portal-sql-error.png` | Verbose SQL error disclosure |
+| `08-http-session-and-response.png` | HTTP request/response and session workflow |
+| `09-authenticated-portal-redacted.png` | Authenticated portal access; patient details redacted |
+| `10-networkwalks-pdf-hash-tool.png` | NetworkWalks PDF hash extraction tool |
+| `11-pdf-hash-extraction-redacted.png` | Hash extraction result; hash redacted |
+| `12-report-one-password-recovery.png` | Report 1 password recovery |
+| `13-report-two-password-recovery.png` | Report 2 password recovery |
+| `14-john-the-ripper-success-redacted.png` | John the Ripper recovery result; hash material redacted |
 
 The source screenshot PDF is retained separately by the author. Only selected and sanitised screenshots belong in this public repository.
 
