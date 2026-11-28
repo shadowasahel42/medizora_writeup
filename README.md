@@ -1,1 +1,0 @@
-# networkwalks-week4-mediroza-writeup
